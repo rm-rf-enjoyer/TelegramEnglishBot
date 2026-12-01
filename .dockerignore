@@ -1,0 +1,15 @@
+.git
+.gitignore
+node_modules
+dist
+.env
+.env.*
+!.env.example
+logs
+*.log
+*.wav
+*.ogg
+src/__tests__
+TESTING.md
+jest.config.cjs
+tsconfig.test.json

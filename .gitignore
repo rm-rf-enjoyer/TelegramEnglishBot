@@ -1,0 +1,7 @@
+.env
+models/
+node_modules/
+dist/
+*.wav
+*.ogg
+*.log
