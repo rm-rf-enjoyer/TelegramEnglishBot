@@ -4,32 +4,48 @@
 
 ```bash
 cp .env.example .env   # заполнить BOT_TOKEN и GROQ_KEY
+# скачать модели (см. README, раздел «Модели озвучки»)
 docker compose up -d --build
 docker compose logs -f
 ```
 
 ## На сервере
 
-Скопировать проект (модели из `models/` обязательны):
+### 1. Клонировать проект
 
 ```bash
-rsync -avz --exclude node_modules --exclude .git --exclude dist ./ user@server:/opt/glados-bot/
+git clone https://github.com/rm-rf-enjoyer/TelegramEnglishBot.git /opt/glados-bot
+cd /opt/glados-bot
 ```
 
-Создать `.env` на сервере и запустить:
+### 2. Загрузить модели
+
+Создайте каталог и загрузите в него файлы модели `.onnx` и `.onnx.json`:
 
 ```bash
-ssh user@server
-cd /opt/glados-bot
-cp .env.example .env && nano .env
+mkdir -p models
+```
+
+### 3. Настроить `.env`
+
+```bash
+cp .env.example .env
+nano .env   # вписать BOT_TOKEN и GROQ_KEY
+```
+
+### 4. Запустить
+
+```bash
 docker compose up -d --build
+docker compose logs -f
 ```
 
 ## Обновление
 
 ```bash
-rsync -avz --exclude node_modules --exclude .git --exclude dist ./ user@server:/opt/glados-bot/
-ssh user@server 'cd /opt/glados-bot && docker compose up -d --build'
+cd /opt/glados-bot
+git pull
+docker compose up -d --build
 ```
 
 ## Полезное
